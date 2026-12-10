@@ -1,0 +1,6 @@
+# Additional Civil Service / UK intelligence recruitment portals beyond *.gov.uk
+# Format: <hostname> [optional path substring]
+recruitmentservices.applicationtrack.com
+careers.mi5.gov.uk
+sis.gov.uk
+gchq-careers.co.uk

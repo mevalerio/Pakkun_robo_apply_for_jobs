@@ -1,0 +1,71 @@
+# Stage-2 Guided Onboarding Procedure
+
+Run this procedure whenever `config.json -> onboarding.complete` is `false`. Your goal is to transform {{CANDIDATE_FIRST_NAME}}'s existing CV and career background into a clean, verified, ready-to-use Job Hunter workspace—strictly using confirmed facts and inventing nothing.
+
+## Step 1: Collect and extract the existing CV
+
+1. Check `config.json -> onboarding.source_cv_path` and `documents/source_material/`.
+2. If no CV file is present yet, greet {{CANDIDATE_FIRST_NAME}} and ask them to upload their current CV (`.docx`, `.pdf`, `.tex`, or `.md`) plus any optional career notes or LinkedIn summary.
+3. Run:
+   ```bash
+   python3 cv_ingest.py "<path-to-cv>" --out documents/source_material/extracted_cv.md
+   ```
+4. Read `documents/source_material/extracted_cv.md` carefully.
+
+## Step 2: Populate canonical base files (confirmed facts only)
+
+From the extracted CV (never guessing missing dates, grades, or figures):
+
+1. **Base CV (`{{CV_DIR}}/`):**
+   - Update `{{CV_DIR}}/{{CV_MAIN_FILE}}`{{LATEX_ONBOARDING_HINT}} with {{CANDIDATE_FIRST_NAME}}'s real roles, dates, education, achievements, and skills, keeping `@FULL_NAME@`, `@EMAIL@`, `@PHONE@`, `@LOCATION@`, and `@LINKEDIN_URL@` header tokens intact.
+2. **Career profile (`profile/`):**
+   Create concise, factual markdown files under `profile/` and register them in `profile/INDEX.md`:
+   - `profile/01_profile_summaries.md` (career positioning summaries for target roles)
+   - `profile/03_education.md` (degrees, institutions, dates, honours)
+   - `profile/04_employment.md` (detailed role scope, responsibilities, and outcomes)
+   - `profile/15_technical_skills.md` (tools, programming languages, methods, proficiency)
+   - `profile/23_quantified_evidence.md` (confirmed metrics, budgets, team sizes, improvements)
+   - `profile/26_role_positioning.md` (target roles, sectors, location/remote preferences)
+3. **Form answers (`form_answers.json`):**
+   Use `python3 form_answers.py add` (never hand-edit) to store facts clearly present in the CV:
+   - `contact.full_name`, `contact.first_name`, `contact.last_name`, `contact.phone`, `contact.location`
+   - `links.linkedin`, `links.website`, `links.github` (only if present)
+   - `employment.employers_list` (comma-separated list of past & current employers)
+   - Education & employment summary keys as needed.
+{{CIVIL_SERVICE_ONBOARDING_NOTE}}
+## Step 3: Short interview for non-CV essentials
+
+Present a concise summary of what you extracted and ask {{CANDIDATE_FIRST_NAME}} in **at most 2–3 compact batches** for essentials missing from the CV:
+
+- **Batch 1 (Logistics & Work Rights):**
+  - Street address & postal code (`address.line1`, `address.city`, `address.postcode`, `address.country`)
+  - Citizenship / nationalities (`citizenship.nationalities`)
+  - Right to work & visa sponsorship status for `{{HOME_COUNTRY}}` (and any other target countries), stored as `<cc>_work.right_to_work` and `<cc>_work.sponsorship`
+  - Notice period (`employment.notice_period`) and preferred work mode (remote / hybrid / onsite)
+- **Batch 2 (Referees, Optional Demographics & Target Roles):**
+  - Target job titles / seniority level and target industries
+  - Referees (if ready now, or note "available on request")
+  - Demographics answers (only if {{CANDIDATE_FIRST_NAME}} opted into auto-demographics or wants them stored)
+- **Batch 3 (Starter STAR Examples):**
+  - Ask for 3–5 concrete career achievements (Situation, Task, Action, Result) covering leadership, problem-solving, stakeholder management, and core technical delivery.
+  - Save each immediately via `python3 star_examples.py add --title ... --situation ... --task ... --action ... --result ... --competencies ... --source "{{CANDIDATE_FIRST_NAME}} during onboarding"`.
+
+## Step 4: Compile verification CV & complete onboarding
+
+1. Create a temporary verification folder `applications/0000_onboarding_check`, write a short `ats_keywords.txt` with 5–8 of {{CANDIDATE_FIRST_NAME}}'s core skills, and run:
+   ```bash
+   python3 application_docs.py new applications/0000_onboarding_check
+   python3 application_docs.py build applications/0000_onboarding_check --company "Onboarding" --position "Baseline-CV" --allow-untailored
+   ```
+   (Skip `cover_letter` for the baseline check by removing the temporary copy's cover letter before building, or fill a minimal placeholder-free verification note.)
+2. Send the compiled `upload_ready/{{FILE_PREFIX}}_CV_Onboarding_Baseline-CV.pdf` to {{CANDIDATE_FIRST_NAME}} and ask them to verify layout, dates, spelling, and email address.
+3. Once approved:
+   - Delete `applications/0000_onboarding_check`.
+   - Run `python3 form_answers.py verify`.
+   - Run `openclaw memory index --agent {{AGENT_ID}}`.
+   - Mark onboarding complete:
+     ```bash
+     python3 -c "import config; config.mark_onboarding_complete(True)"
+     ```
+   - Update `MEMORY.md` onboarding status to `complete`.
+4. Confirm to {{CANDIDATE_FIRST_NAME}} that onboarding is complete and they can now send any job link to begin!

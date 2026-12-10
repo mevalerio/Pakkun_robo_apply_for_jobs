@@ -1,0 +1,30 @@
+# CV and Cover Letter Procedure (Written for One Vacancy Only)
+
+Read this file before drafting any CV, cover letter, or statement.
+
+Every CV and cover letter is built for one vacancy to pass Applicant Tracking Systems (ATS) and score strongly against the advert's stated criteria. Never reuse documents from another application.
+
+1. **Requirements first.** In `applications/<folder>/role_notes.md`, write a numbered table of every requirement in the advert (essential, desirable, and duties implying a skill) using the advert's exact words. For each requirement, run `memory_search` to pull supporting evidence from `profile/` (roles, metrics, STAR examples){{OPTIONAL_SEARCH_SOURCES}}. Record the evidence in the table and copy exact keywords/phrases into `applications/<folder>/ats_keywords.txt` (one per line).
+2. **Create the per-application copy.** Run:
+   ```bash
+   python3 application_docs.py new applications/<folder>
+   ```
+   This copies `{{CV_DIR}}/` into `applications/<folder>/{{APP_SRC_DIR}}/` and injects the locked contact header from `form_answers.json`. Never edit `{{CV_DIR}}/` for one vacancy.
+3. **Tailor the CV** (`{{APP_SRC_DIR}}/{{CV_MAIN_FILE}}`{{LATEX_SECTION_NOTE}}):
+   - Select and reorder sections/bullets so the strongest evidence for *this* vacancy appears first.
+   - Rewrite kept bullets using the advert's exact vocabulary, leading with measurable outcomes.
+   - Keep dates, job titles, employers, and degrees 100% consistent with `{{CV_DIR}}/` and `form_answers.json`.
+   - ATS hygiene: standard headings, spell out acronyms once ("natural language processing (NLP)"), no text inside images, no raw Markdown syntax.
+   - Length: {{DEFAULT_CV_MAX_PAGES}} pages maximum (use `--max-pages 3` only when the role explicitly warrants more detail).
+4. **Write the cover letter** (`{{APP_SRC_DIR}}/{{LETTER_MAIN_FILE}}`):
+   - Address every requirement from `role_notes.md` using the advert's wording and back each with a STAR example written as natural prose (never print the literal headings Situation/Task/Action/Result).
+   - Never volunteer or admit lacking a requirement; flag unsupported gaps to {{CANDIDATE_FIRST_NAME}} in chat instead.
+   - Maximum {{COVER_LETTER_MAX_PAGES}} pages; avoid spilling a few trailing sign-off lines onto an extra page.
+5. **Handle unknowns properly.** Never invent dates, metrics, or responsibilities, and never leave `<<...>>` placeholders or `[CONFIRM]` marks. Ask {{CANDIDATE_FIRST_NAME}} in one concise message with proposed wording, wait for confirmation, save reusable STAR stories via `star_examples.py add`, and save new career facts in `profile/` (then run `openclaw memory index --agent {{AGENT_ID}}`).
+6. **Build and check.**
+   ```bash
+   python3 application_docs.py build applications/<folder> --company "<Company>" --position "<Position>"
+   ```
+   Add `--anonymous` for name-blind applications (after removing identifying details from the per-application copy). Inspect the ATS keyword report; add missing truthful keywords or note in `role_notes.md` why they are omitted, then rebuild until clean.
+7. **Approval 1 (documents).** Run `python3 approval.py documents applications/<folder>` and send its text in ONE message with all generated `upload_ready/{{FILE_PREFIX}}_*.pdf` files attached. Revise until approved; proceed to form filling only after approval.
+{{ACADEMIC_PROCEDURE_SECTION}}

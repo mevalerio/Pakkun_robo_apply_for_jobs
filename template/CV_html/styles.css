@@ -1,0 +1,134 @@
+@page {
+  size: @PAGE_SIZE@;
+  margin: 15mm 16mm 15mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.42;
+  color: #1a1f29;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+header.cv-header {
+  border-bottom: 1.5px solid #1f3a5f;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+header.cv-header h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.contact-line {
+  font-size: 9.2pt;
+  color: #374151;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.contact-line a {
+  color: #1f3a5f;
+  text-decoration: none;
+}
+
+h2 {
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1f3a5f;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 2px;
+  margin: 13px 0 7px 0;
+  page-break-after: avoid;
+}
+
+section {
+  margin-bottom: 8px;
+}
+
+.entry {
+  margin-bottom: 9px;
+  page-break-inside: avoid;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.entry-title {
+  font-weight: 700;
+  color: #111827;
+}
+
+.entry-org {
+  font-weight: 600;
+  color: #374151;
+}
+
+.entry-dates {
+  font-size: 9.2pt;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+ul {
+  margin: 4px 0 0 0;
+  padding-left: 16px;
+}
+
+li {
+  margin-bottom: 3px;
+}
+
+p {
+  margin: 0 0 6px 0;
+}
+
+.skills-grid {
+  margin: 0;
+}
+
+.skills-grid p {
+  margin-bottom: 3px;
+}
+
+/* Cover letter layout */
+body.letter {
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.letter-meta {
+  margin: 14px 0 12px 0;
+}
+
+.letter-subject {
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.letter-body p {
+  margin-bottom: 10px;
+}
+
+.letter-signoff {
+  margin-top: 16px;
+  page-break-inside: avoid;
+}

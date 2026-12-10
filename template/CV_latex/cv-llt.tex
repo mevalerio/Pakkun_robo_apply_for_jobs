@@ -1,0 +1,30 @@
+%!TEX program = xelatex
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[hmargin=1.8cm,vmargin=1.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+% HEADER_START
+\begin{center}
+  {\LARGE\bfseries @FULL_NAME@}\\[4pt]
+  @LOCATION@ \quad $\cdot$ \quad \href{mailto:@EMAIL@}{@EMAIL@} \quad $\cdot$ \quad @PHONE@
+\end{center}
+% HEADER_END
+
+\input{summary}
+\input{employment}
+\input{education}
+\input{tech_skills}
+% Optional sections (uncomment only if relevant to the vacancy):
+%\input{projects}
+
+\end{document}

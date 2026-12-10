@@ -1,0 +1,19 @@
+# UK Civil Service Applications (Name-Blind Pathway)
+
+This procedure applies whenever `job_country.py` or `civil_service.py` detects a `.gov.uk` portal or a site listed in `procedures/civil_service/sites.txt`.
+
+## Core rules
+
+1. **Name-blind assessed material:** Never include {{CANDIDATE_FIRST_NAME}}'s name, email, phone, profile URLs, universities, hometown, or terms listed in `procedures/civil_service/identifiers.txt` inside the CV, cover letter, or behaviour statements. Keep real personal details strictly in the portal's separate personal-details section.
+2. **Generalise instead of naming:** Replace identifying institutions or locations with neutral equivalents (e.g., "a UK university", "a major financial-services firm") while keeping dates, titles, responsibilities, and measurable outcomes accurate.
+3. **Statements (`statements.md`):**
+   - Write one `## <Behaviour or Question>` section per assessed prompt, in the form's exact order. Mark the lead behaviour with `(lead)`.
+   - Respect every word limit strictly (`Limit: <n> words`).
+   - Use concrete STAR evidence from `profile/star/`, written as clear prose focused on individual actions ("I ...") and measurable results.
+   - Never admit lacking a requirement or write gap-admitting disclaimers.
+4. **No cover letter by default:** Civil Service portals normally assess CV + behaviour/personal statements only. Run `python3 civil_service.py letter applications/<folder>` only when the advert explicitly requests a cover letter.
+5. **Checks & Approval 1:**
+   - Run `python3 application_docs.py build applications/<folder> --company "<Department>" --position "<Role>" --anonymous`.
+   - Run `python3 civil_service.py check applications/<folder>`.
+   - Run `python3 civil_service.py approval applications/<folder>` and send the requirements summary, each statement in its own message, and finally the anonymous PDF(s).
+6. **Form recording & declarations:** `form_record.py` checks written answers against identifiers and word limits, and flags AI/authenticity declarations according to `config.json`. Never submit before explicit `SUBMIT <job id>` confirmation on Approval 2.

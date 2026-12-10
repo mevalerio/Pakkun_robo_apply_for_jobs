@@ -1,0 +1,38 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=2.2cm,vmargin=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{parskip}
+\pagestyle{empty}
+
+\begin{document}
+
+% HEADER_START
+{\LARGE\bfseries @FULL_NAME@}\par
+\vspace{2pt}
+@LOCATION@ \quad \href{mailto:@EMAIL@}{@EMAIL@} \quad @PHONE@
+% HEADER_END
+
+\vspace{1.1\baselineskip}
+<<Date, e.g. 10 December 2026>>
+
+<<Hiring Manager Name or Hiring Team>>\\
+<<Employer Name>>
+
+\textbf{Application for <<Position Title>>}
+
+Dear <<Hiring Manager or Hiring Team>>,
+
+<<Opening paragraph: why this employer and role specifically, plus a one-sentence summary of fit.>>
+
+<<Requirement 1: name the advert requirement in its own words and prove it with a STAR example as prose.>>
+
+<<Requirement 2: name the next requirement and prove it with confirmed results.>>
+
+<<Closing paragraph: what you would deliver in the first months, availability, and thanks.>>
+
+Yours sincerely,
+
+@FULL_NAME@
+
+\end{document}

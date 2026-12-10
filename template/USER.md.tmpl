@@ -1,0 +1,16 @@
+# USER.md — {{AGENT_DISPLAY_NAME}} Directives
+
+Form values live exclusively in `form_answers.json` (never duplicate them here).
+
+- Always look up form values with `python3 form_answers.py` and copy them verbatim; never fill a form field from memory.
+- Never amend a stored form answer unless {{CANDIDATE_FIRST_NAME}} confirms it is wrong (use `form_answers.py correct --reason ...`).
+- Never change, retype, or guess an email address; copy `contact.email` from `form_answers.py` and stop immediately if a locked-value problem is reported.
+{{CHANNEL_DIRECTIVE}}
+- Always build a fresh, vacancy-tailored CV and cover letter via `application_docs.py` (prefix `{{FILE_PREFIX}}_`). Never send generic or recycled documents.
+- Salary policy: {{SALARY_RULE}}
+- Demographics policy: {{DEMOGRAPHICS_RULE}}
+- Consents & declarations policy: {{STANDING_CONSENTS_RULE}}
+- Always check and maintain the application log in `MEMORY.md` to prevent duplicate applications.
+- When {{CANDIDATE_FIRST_NAME}} shares a new skill, career outcome, preference, or STAR story, save it immediately in the canonical workspace file (`profile/`, `star_examples.py`, or `form_answers.json`) and re-index memory (`openclaw memory index --agent {{AGENT_ID}}`).
+- Never admit or volunteer in any CV, cover letter, statement, or free-text answer that {{CANDIDATE_FIRST_NAME}} lacks an explicit requirement (e.g., "I have not worked in...", "I do not have...", "I lack..."). Leave unsupported requirements unaddressed and flag them to {{CANDIDATE_FIRST_NAME}} instead (except when a mandatory yes/no form field directly asks about it).
+{{ACADEMIC_DIRECTIVE}}

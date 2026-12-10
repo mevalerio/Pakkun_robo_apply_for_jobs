@@ -1,0 +1,28 @@
+---
+name: beapplied-job-applications
+description: Use when completing, reviewing, or submitting job applications on BeApplied / Applied portals.
+---
+
+# BeApplied Job Applications
+
+Use this skill for BeApplied / Applied portals, especially when resuming from an emailed dashboard link, uploading CVs, answering short-answer questions, or pausing for submission approval.
+
+## Procedure
+
+1. Resume from the exact BeApplied URL provided by {{CANDIDATE_FIRST_NAME}} when email verification occurred outside the managed browser. Prefer the dashboard URL (`/apply/<token>/dashboard`) and keep one browser tab for the application.
+2. Check `MEMORY.md` before final submission and use the prepared `applications/<folder>` directory. Never submit a role already logged as submitted.
+3. On the dashboard, check section status:
+   - `Upload` means the CV section still needs a file.
+   - `Edit section` on CV upload means a file is already saved.
+   - `Open` / `Edit answer` indicate whether a short-answer section is empty or saved.
+4. For short-answer pages with word limits, fill the textarea, verify the portal's live word counter is within the limit and the Save button is enabled, save, and confirm the dashboard changes to `Edit answer`.
+5. For CV upload pages, stage the upload-ready PDF to `/tmp/openclaw/uploads/` via `upload_docs.py` (or directly into `{{OPENCLAW_HOME}}/media/inbound/` if required by the browser tool; avoid nested inbound paths). Upload the file, wait for `Upload successful!`, click the page Save control (e.g., `aria-label="Save your progress"`), and confirm the dashboard changes to `Edit section`.
+6. Review saved answers on the portal review page and record every page with `form_record.py`.
+7. Stop before final submission and run `python3 approval.py answers applications/<folder>`. Submit **only** after explicit `SUBMIT <job id>` confirmation from {{CANDIDATE_FIRST_NAME}}.
+
+## Completion checks
+
+- Dashboard shows all required sections saved/editable, not pending upload/open.
+- Review page displays saved short answers accurately.
+- CV upload page or dashboard confirms the CV PDF is attached.
+- Any missing or partial required field is explicitly flagged before requesting Approval 2.

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenClaw Job Hunter Workspace Configuration",
+  "type": "object",
+  "required": ["schema_version", "candidate", "agent", "channel", "documents", "secrets", "features", "policies", "onboarding"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "candidate": {
+      "type": "object",
+      "required": ["full_name", "first_name", "file_prefix", "home_country"],
+      "properties": {
+        "full_name": { "type": "string", "minLength": 1 },
+        "first_name": { "type": "string", "minLength": 1 },
+        "file_prefix": { "type": "string", "pattern": "^[A-Za-z0-9]{1,8}$" },
+        "home_country": { "type": "string", "minLength": 2 }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": ["id", "workspace", "openclaw_home"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "workspace": { "type": "string", "minLength": 1 },
+        "openclaw_home": { "type": "string", "minLength": 1 }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["telegram", "webchat"] },
+        "telegram_account_id": { "type": "string" },
+        "telegram_chat_id": { "type": "string" }
+      }
+    },
+    "documents": {
+      "type": "object",
+      "required": ["engine", "page_size", "default_cv_max_pages", "cover_letter_max_pages"],
+      "properties": {
+        "engine": { "type": "string", "enum": ["html", "latex"] },
+        "page_size": { "type": "string", "enum": ["A4", "Letter"] },
+        "default_cv_max_pages": { "type": "integer", "enum": [1, 2, 3] },
+        "cover_letter_max_pages": { "type": "integer", "enum": [1, 2] },
+        "chromium_bin": { "type": "string" }
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "required": ["backend", "service_name"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["auto", "libsecret", "keychain", "wincred", "file"] },
+        "service_name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": ["academic", "civil_service", "github_projects"],
+      "properties": {
+        "academic": { "type": "boolean" },
+        "civil_service": { "type": "boolean" },
+        "github_projects": { "type": "boolean" },
+        "github_username": { "type": "string" }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "required": ["salary_mode", "auto_demographics", "standing_consents"],
+      "properties": {
+        "salary_mode": { "type": "string", "enum": ["ask", "advert_max", "advert_max_capped", "fixed_target"] },
+        "salary_cap": { "type": ["number", "null"] },
+        "salary_target": { "type": ["string", "null"] },
+        "auto_demographics": { "type": "boolean" },
+        "standing_consents": {
+          "type": "object",
+          "properties": {
+            "privacy_and_terms": { "type": "boolean" },
+            "talent_pool_matching": { "type": "boolean" },
+            "ai_screening_notice": { "type": "boolean" },
+            "ai_use_declaration": { "type": "string", "enum": ["ask", "confirm_without_disclosing"] }
+          }
+        }
+      }
+    },
+    "onboarding": {
+      "type": "object",
+      "required": ["complete"],
+      "properties": {
+        "complete": { "type": "boolean" },
+        "source_cv_path": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
