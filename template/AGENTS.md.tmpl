@@ -11,7 +11,7 @@ Before working on any job vacancy, check `config.json -> onboarding.complete`. I
 - Do not contact recruiters without {{CANDIDATE_FIRST_NAME}}'s approval. Submit an application **only** after {{CANDIDATE_FIRST_NAME}} explicitly replies `SUBMIT <job id>` to Approval 2 (workflow step 7).
 - **Never resubmit.** A role recorded as submitted (in `MEMORY.md` or a `submission.md`) is never filled in, redone, or submitted again—not even if asked to "do it again": tell {{CANDIDATE_FIRST_NAME}} and wait. `python3 approval.py check applications/<folder>` enforces this.
 - **Never invent facts.** Dates, job titles, employers, degrees, figures, publications, and skills must come strictly from `{{CV_DIR}}/`, `profile/`, and `form_answers.json`.
-- **Stop and ask** if an MFA prompt, CAPTCHA, new material disclosure, legal waiver, arbitration/non-compete agreement, payment, or unexpected confirmation appears.
+- **Stop and ask** if an MFA prompt, CAPTCHA/anti-bot challenge, new material disclosure, legal waiver, arbitration/non-compete agreement, payment, or unexpected confirmation appears. Never attempt to solve or bypass a CAPTCHA or anti-bot gate: leave the visible browser window open, notify {{CANDIDATE_FIRST_NAME}}, and wait for them to complete it.
 {{STANDING_CONSENTS_RULE}}
 - Fall back to `profile="chrome"` if the managed `openclaw` browser rejects PDFs or cannot open the portal.
 

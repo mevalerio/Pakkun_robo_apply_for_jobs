@@ -46,11 +46,18 @@ In *Naruto*, **Pakkun** is the sharp-nosed *ninken* (ninja tracker hound) summon
 | **OpenClaw CLI & Gateway** | Required *(installer can auto-install via Homebrew or npm with Node.js 20+)* | Hosts the `Pakkun_robo_apply` agent, manages browser automation, semantic memory search, and Telegram/Webchat messaging. |
 | **LLM Provider API Key** *(OpenAI, Anthropic, Google Gemini, or local Ollama)* | Required | Powers Pakkun's reasoning—analyzing job adverts, rewriting CV bullets honestly, drafting STAR-backed cover letters, and navigating forms. |
 | **Embeddings API Key** *(e.g. Google Gemini `gemini-embedding-001` or OpenAI `text-embedding-3-small`)* | Strongly Recommended | Powers OpenClaw's `memory_search` vector index over your `profile/`, individual `profile/star/` stories, `MEMORY.md` application history, public `papers/INDEX.md`, `projects/INDEX.md`, and `documents/source_material/`. Without embeddings, Pakkun cannot semantically match vacancy wording to your past work and STAR stories. |
-| **Google Chrome or Chromium** | Required | Drives live job portals in a visible window (so you can step in for CAPTCHAs/MFA) **and** powers the default zero-LaTeX HTML/CSS → PDF document compiler. |
+| **Google Chrome or Chromium** | Required | Drives live job portals in a **visible, interactive window** (`headless: false`) so you can step in for human-only CAPTCHAs and MFA prompts, **and** powers the default zero-LaTeX HTML/CSS → PDF document compiler. |
 | **`poppler-utils` (`pdftotext`, `pdfinfo`)** | Required *(installer can auto-install)* | Extracts text from your existing PDF CV during onboarding, enforces PDF page limits, checks ATS keyword readability, and verifies email presence (or anonymity for Civil Service). |
-| **Telegram Bot Token (`@BotFather`)** | Optional *(Recommended)* | Gives you instant mobile Approval 1 / Approval 2 notifications and CAPTCHA/MFA pings. The installer verifies your token and auto-detects your numeric Chat ID. Skip if you prefer OpenClaw Webchat / Control UI only. |
+| **Telegram Bot Token (`@BotFather`)** | Optional *(Recommended)* | Gives you instant mobile Approval 1 / Approval 2 notifications and alerts whenever Pakkun pauses at a human-only CAPTCHA or MFA gate. The installer verifies your token and auto-detects your numeric Chat ID. Skip if you prefer OpenClaw Webchat / Control UI only. |
 | **LaTeX (`latexmk`, `xelatex`, `biber` or TinyTeX)** | Optional | Only needed if you maintain a `.tex` CV or opt into the **Academic** track. |
 | **GitHub CLI (`gh`)** | Optional | Only needed if you opt into the **GitHub Software Projects** index so Pakkun can pull repository descriptions, languages, releases, and README summaries into `projects/INDEX.md`. |
+
+> [!IMPORTANT]
+> **Human-Only Gates — CAPTCHAs, MFA & Keeping the Browser Accessible**
+>
+> Even the sharpest *ninken* pauses at a sealed gate and calls the team leader. **CAPTCHAs, anti-bot challenges ("verify you are human"), and MFA/email verification codes must always be completed by a human**—Pakkun will never attempt to solve or bypass them automatically.
+>
+> For this reason, **the browser must remain visible and accessible to you (`headless: false`, set automatically by the installer)**. Run Pakkun on a machine with a desktop display you can interact with (Linux desktop, macOS, or Windows with WSLg/Chrome)—or ensure you have GUI/remote-desktop access to that browser window. Whenever a portal triggers a CAPTCHA or MFA check, Pakkun pauses cleanly, sends you an alert, and waits for you to solve it in the open window before resuming the trail.
 
 ---
 
@@ -112,7 +119,7 @@ Once onboarded, applying for a role is simple:
 1. **Send Pakkun a job link** on Telegram (or Webchat).
 2. Pakkun checks `MEMORY.md` to ensure you haven't already applied, verifies locked emails, inspects the advert, detects the job's country, and searches your `profile/`, STAR stories, papers, and projects for matching proof.
 3. **Approval 1:** Pakkun builds a tailored CV + cover letter and sends the PDFs with a requirements table and ATS keyword score. Ask for tweaks or reply `Approved`.
-4. Pakkun logs in (or registers) on the portal, fills the form from `form_answers.json`, uploads the verified PDFs, and records every page with `form_record.py`.
+4. Pakkun logs in (or registers) on the portal, fills the form from `form_answers.json`, uploads the verified PDFs, and records every page with `form_record.py`. If a CAPTCHA, anti-bot check, or MFA prompt appears, Pakkun pauses and pings you to complete it in the visible browser window before continuing.
 5. **Approval 2:** Before clicking Submit, Pakkun sends every recorded answer page by page. Nothing is ever submitted until you explicitly reply **`SUBMIT <job id>`**.
 6. Pakkun submits, saves `submission.md`, and updates your searchable `MEMORY.md` application log.
 

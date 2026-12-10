@@ -287,7 +287,7 @@ def run_interactive_wizard(env, openclaw_home, dry_run=False, skip_bootstrap=Fal
         },
         "channel": {
             "type": channel_type,
-            "telegram_account_id": telegram_account_id if channel_type == "telegram" else "",
+            "telegram_account_id": f"{agent_id}_bot" if channel_type == "telegram" else "",
             "telegram_chat_id": telegram_chat_id if channel_type == "telegram" else "",
         },
         "documents": {
