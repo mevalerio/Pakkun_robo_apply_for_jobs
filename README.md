@@ -1,33 +1,84 @@
-# Pakkun_robo_apply — OpenClaw Job Application Agent
+# Pakkun_robo_apply — Your Autonomous Job-Tracking Ninken for OpenClaw
 
 <p align="center">
-  <img src="assets/pakkun_robo_apply.png" alt="Pakkun_robo_apply avatar" width="180" />
+  <img src="assets/pakkun_robo_apply.png" alt="Pakkun_robo_apply avatar" width="190" />
 </p>
 
-A standalone, privacy-first **Job Application Agent** (`Pakkun_robo_apply`) for [OpenClaw](https://openclaw.ai), packaged with a guided two-stage installation for new users on **Linux, macOS, and Windows (WSL2)**.
+> *"A good tracker never loses the scent—and never rushes in without checking the terrain."*
 
-## What It Does
+### Why **Pakkun**?
 
-- **Vacancy-specific CVs & cover letters (`application_docs.py`):** Builds a fresh, ATS-checked PDF per application with enforced page limits, placeholder/Markdown safety nets, gap-disclaimer blocking, and email verification.
-- **Dual document engine:**
-  - **HTML/CSS → PDF via headless Chromium (Default):** Zero LaTeX install required—ideal when starting from a `.docx` or `.pdf` CV.
-  - **LaTeX (`latexmk` + `xelatex`):** Optional engine for `.tex` CV users and Academic posts (`--academic` with unlimited CV pages + research & teaching statements).
-- **Single source of truth (`form_answers.py`):** Reusable form answers with SHA-256 locked immutable email addresses (`form_answers.lock.json`) and country-scoped right-to-work checks (`job_country.py`).
-- **Two-gate human-in-the-loop approvals (`approval.py`):**
-  1. **Approval 1 (Documents):** Sends requirements mapping, ATS keyword coverage, and generated PDFs before touching any form.
-  2. **Approval 2 (Form Answers):** Records every form page (`form_record.py`), blocks empty required fields or right-to-work contradictions, and submits **only** after an explicit `SUBMIT <job id>` reply.
-- **Cross-platform credential hygiene (`portal_secrets.py`):** Uses Linux `secret-tool`, macOS Keychain, or WSL2 Windows DPAPI (with an opt-in `chmod 600` local fallback). Passwords are never written into notes or chat.
-- **Modular career tracks (opt-in):**
-  - Core Industry track (default)
-  - Optional **Academic** track (BibTeX paper index, research & teaching statements)
-  - Optional **UK Civil Service** name-blind pathway (`.gov.uk` auto-detection, identifier redaction, Success Profiles statements)
-  - Optional **GitHub Software Projects** evidence index
+In *Naruto*, **Pakkun** is the sharp-nosed *ninken* (ninja tracker hound) summoned whenever a mission calls for precision, patience, and an unerring sense of direction. Calm, methodical, and fiercely loyal, Pakkun cuts through the noise, follows the right trail, and guides the team safely into the next chapter of their journey.
+
+**`Pakkun_robo_apply`** brings that exact spirit to your career search on [OpenClaw](https://openclaw.ai). Instead of firing off generic CVs into the void, Pakkun tracks your ambition into your next adventure: it studies every vacancy requirement, sniffs out the strongest real evidence across your career history, builds a tailored ATS-ready CV and cover letter, fills out tedious portal forms carefully, and **always** pauses for your explicit sign-off before submitting a single application.
 
 ---
 
-## Quick Start (Two-Stage Guided Install)
+## What Pakkun Does for You
 
-### Stage 1 — Guided CLI Setup
+- **Vacancy-Tailored CVs & Cover Letters (`application_docs.py`):** Builds a fresh CV and cover letter per vacancy to pass Applicant Tracking Systems (ATS), enforcing page limits, checking keyword coverage, verifying your locked email address, and blocking unfinished placeholders or self-disqualifying disclaimers.
+- **Dual Document Engine (No LaTeX Required by Default):**
+  - **HTML/CSS → PDF via headless Chromium (Default):** Zero TeX installation needed—ideal when your existing CV is in `.docx` or `.pdf`.
+  - **LaTeX (`latexmk` + `xelatex`):** Optional engine for `.tex` CV users and Academic posts (`--academic` with unlimited CV pages + research & teaching statements).
+- **Single Source of Truth & Email Lock (`form_answers.py`):** Stores reusable form answers once and hashes every `*.email` address in a read-only lock file (`form_answers.lock.json`) so an email can never be silently mistyped or overwritten. Right-to-work answers are automatically scoped to each vacancy's country (`job_country.py`).
+- **Searchable Application History & No-Resubmission Guard (`MEMORY.md` + `applications/`):** Logs every role (date, employer, role title, job ID, status, tailored PDFs, and page-by-page form records in `form_answers_submitted.txt`). You can search past applications anytime, answer *"Have you applied to us before?"* accurately, and rely on hard script guards that **refuse to redo or resubmit** any role already marked submitted.
+- **Evidence Indexing Across Your Public Work (`papers/`, `projects/`, `documents/source_material/`):** Indexes publicly available proof of your expertise—published papers (BibTeX + DOI links + PDF text), public reports/whitepapers/career narratives, and open-source GitHub repositories—so semantic search surfaces concrete, verifiable citations whenever a job advert asks for a matching skill.
+- **Compounding STAR Story Library (`profile/star/` + `star_examples.py`):** Captures your career achievements using the **STAR method** (*Situation, Task, Action, Result*)—one markdown file per story—so Pakkun retrieves the highest-scoring real example for cover letters, competency boxes, and interviews, growing smarter with every application you complete.
+- **Two-Gate Human-in-the-Loop Approvals (`approval.py` & `form_record.py`):**
+  1. **Approval 1 (Documents):** Sends the advert's requirements table, ATS keyword coverage, and generated PDFs before touching the application form.
+  2. **Approval 2 (Form Answers):** Records every form field page by page, blocks empty required fields or country right-to-work contradictions, and submits **only** when you explicitly reply `SUBMIT <job id>`.
+- **Cross-Platform Credential Hygiene (`portal_secrets.py`):** Stores job-portal passwords in your OS keyring (`secret-tool` on Linux, Keychain on macOS, Windows DPAPI on WSL2, or an opt-in `chmod 600` local fallback)—never in chat logs, notes, or `form_answers.json`.
+- **Modular Career Tracks (Opt-In During Setup):**
+  - **Core Industry Track** (enabled by default)
+  - **Academic Track** (optional: BibTeX publications index, unlimited academic CV, research & teaching statements)
+  - **UK Civil Service Track** (optional: `.gov.uk` auto-detection, name-blind PDFs & identifier blocking, Success Profiles statements)
+  - **GitHub Software Projects Track** (optional: automated README/language/release evidence index via `gh`)
+
+---
+
+## Prerequisites Explained
+
+`install.sh` automatically checks your machine (Linux, macOS, or Windows via WSL2) and helps bootstrap missing tools, but here is **what each prerequisite is and why Pakkun uses it**:
+
+| Prerequisite | Required? | Why It Is Needed |
+| --- | --- | --- |
+| **Python 3.9+** | Required | Runs the guided installer and all workspace scripts (pure Python standard library—no `pip` packages needed). |
+| **OpenClaw CLI & Gateway** | Required *(installer can auto-install via Homebrew or npm with Node.js 20+)* | Hosts the `Pakkun_robo_apply` agent, manages browser automation, semantic memory search, and Telegram/Webchat messaging. |
+| **LLM Provider API Key** *(OpenAI, Anthropic, Google Gemini, or local Ollama)* | Required | Powers Pakkun's reasoning—analyzing job adverts, rewriting CV bullets honestly, drafting STAR-backed cover letters, and navigating forms. |
+| **Embeddings API Key** *(e.g. Google Gemini `gemini-embedding-001` or OpenAI `text-embedding-3-small`)* | Strongly Recommended | Powers OpenClaw's `memory_search` vector index over your `profile/`, individual `profile/star/` stories, `MEMORY.md` application history, public `papers/INDEX.md`, `projects/INDEX.md`, and `documents/source_material/`. Without embeddings, Pakkun cannot semantically match vacancy wording to your past work and STAR stories. |
+| **Google Chrome or Chromium** | Required | Drives live job portals in a visible window (so you can step in for CAPTCHAs/MFA) **and** powers the default zero-LaTeX HTML/CSS → PDF document compiler. |
+| **`poppler-utils` (`pdftotext`, `pdfinfo`)** | Required *(installer can auto-install)* | Extracts text from your existing PDF CV during onboarding, enforces PDF page limits, checks ATS keyword readability, and verifies email presence (or anonymity for Civil Service). |
+| **Telegram Bot Token (`@BotFather`)** | Optional *(Recommended)* | Gives you instant mobile Approval 1 / Approval 2 notifications and CAPTCHA/MFA pings. The installer verifies your token and auto-detects your numeric Chat ID. Skip if you prefer OpenClaw Webchat / Control UI only. |
+| **LaTeX (`latexmk`, `xelatex`, `biber` or TinyTeX)** | Optional | Only needed if you maintain a `.tex` CV or opt into the **Academic** track. |
+| **GitHub CLI (`gh`)** | Optional | Only needed if you opt into the **GitHub Software Projects** index so Pakkun can pull repository descriptions, languages, releases, and README summaries into `projects/INDEX.md`. |
+
+---
+
+## What to Have Ready Before You Start
+
+Gathering these items takes ~10 minutes and makes onboarding effortless:
+
+1. **Your Current CV** (`.docx`, `.pdf`, `.tex`, or `.md`) — Pakkun will parse it directly using `cv_ingest.py` without inventing a single date or figure.
+2. **Your Primary Job-Application Email** — Choose carefully: Pakkun locks `contact.email` with a SHA-256 fingerprint (`form_answers.lock.json`) so it can never be accidentally mistyped.
+3. **A Dedicated Default Portal Password** — A strong password you're comfortable reusing across job application portals (Workday, Greenhouse, Lever, etc.), stored strictly in your OS keyring.
+4. **API Keys** — Your chosen LLM provider key + an embeddings API key (Gemini or OpenAI) for semantic search.
+5. **Telegram Bot Token *(if using Telegram)*** — Open Telegram, message `@BotFather`, run `/newbot`, and keep the HTTP API token handy.
+6. **Basic Application Logistics** — Street address & postcode, phone number, LinkedIn/portfolio URLs, citizenship & right-to-work / visa sponsorship status for your target countries, notice period, and referee details (if ready).
+7. **Links or Files for Public Work *(Optional but Powerful)*** — Any publicly available papers (`.bib` + PDFs), whitepapers, reports, portfolio pages, or GitHub repository names you want Pakkun to cite as evidence.
+8. **3–5 Career Wins for Starter STAR Stories** — Think of 3–5 projects or moments you're proud of (leadership, complex problem-solving, stakeholder alignment, technical delivery). For each, jot down:
+   - **S**ituation — What was the context or challenge?
+   - **T**ask — What were you specifically responsible for?
+   - **A**ction — What did *you* concretely do (methods, tools, decisions)?
+   - **R**esult — What measurable outcome did it produce?
+   *(Don't worry if you don't have them all polished yet—Pakkun will interview you for them and save new stories automatically whenever future vacancies need one.)*
+
+---
+
+## How the Holistic Two-Stage Onboarding Works
+
+Instead of asking you to hand-edit dozens of config files, setup is split into two guided stages:
+
+### Stage 1 — Guided Terminal Setup (`./install.sh`)
 
 ```bash
 git clone https://github.com/mevalerio/Pakkun_robo_apply_for_jobs.git
@@ -35,16 +86,34 @@ cd Pakkun_robo_apply_for_jobs
 ./install.sh
 ```
 
-The interactive wizard will:
-1. Detect your OS (Linux, macOS, or WSL2) and bootstrap `openclaw` and `poppler-utils` if missing.
-2. Ask for your name, file prefix, locked email, home country, optional existing CV (`.docx`, `.pdf`, or `.tex`), PDF engine, optional modules, messaging channel (**Telegram** with guided `@BotFather` + chat ID auto-detect, or **Webchat**), and conservative policy opt-ins.
-3. Scaffold an isolated `Pakkun_robo_apply` workspace (`~/.openclaw/workspace-pakkun_robo_apply`) with its `IDENTITY.md` and Pakkun avatar, back up and safely patch `~/.openclaw/openclaw.json`, store your default portal password in your OS keyring, and run post-install smoke checks.
+The interactive wizard walks you through 6 short steps:
+1. **Preflight & Bootstrap:** Detects your OS (Linux / macOS / WSL2), checks Chrome/Chromium, and offers to install `openclaw` and `poppler-utils` if missing.
+2. **Identity & Source CV:** Captures your name, PDF file prefix (e.g. `JD`), locked email, home country, and optional path to your existing `.docx`/`.pdf`/`.tex` CV.
+3. **Engine & Career Tracks:** Selects HTML/CSS→PDF (default) or LaTeX, paper size (`A4`/`Letter`), and optional modules (Academic, UK Civil Service, GitHub Projects).
+4. **Messaging Channel:** Connects your Telegram bot (auto-detecting your Chat ID when you tap `/start`) or configures Webchat/Control UI.
+5. **Models, Embeddings & Policy Guardrails:** Sets up your LLM/embeddings providers and lets you opt into (or keep conservative "ask me" defaults for) salary rules, standing consents, and demographic auto-fill.
+6. **Workspace, Avatar & Smoke Test:** Scaffolds `~/.openclaw/workspace-pakkun_robo_apply` with `IDENTITY.md` and the Pakkun mascot avatar, backs up and patches `~/.openclaw/openclaw.json` with strict cross-session tool isolation, stores your default portal password in your OS keyring, and runs verification smoke checks.
 
-### Stage 2 — Conversational Onboarding
+### Stage 2 — Conversational Onboarding with Pakkun
 
-1. Restart or start OpenClaw (`openclaw gateway restart`).
+1. Start or restart OpenClaw (`openclaw gateway restart`).
 2. Open your Telegram bot (or OpenClaw Control UI) and send: **`Start onboarding`**.
-3. Upload your existing CV (`.docx`, `.pdf`, or `.tex`). `Pakkun_robo_apply` will extract your facts via `cv_ingest.py`, build your base CV & `profile/` knowledge base, interview you briefly for logistics and starter STAR stories, compile a sample PDF for sign-off, and index memory.
+3. **CV Extraction:** Drop your `.docx`, `.pdf`, or `.tex` CV if you didn't pass it in Stage 1. Pakkun runs `cv_ingest.py`, extracts your real facts, and populates your base CV template (`CV_html/` or `CV_latex/`), canonical `profile/` files, and initial `form_answers.json` entries. *(If UK Civil Service is enabled, it also populates `procedures/civil_service/identifiers.txt` for name-blind protection.)*
+4. **Quick Structured Interview:** In 2–3 compact batches, Pakkun asks for non-CV essentials (address, right-to-work by country, notice period, target roles, referees) and walks through 3–5 starter **STAR stories**, saving each into `profile/star/` with `star_examples.py`.
+5. **Optional Public Work Indexing:** Add public reports/career narratives to `documents/source_material/`, papers to `CV_latex/own-bib.bib` + `papers/` (`python3 papers/build_index.py`), or GitHub repos to `projects/manifest.json` (`python3 projects/build_index.py`).
+6. **Baseline Verification & Memory Index:** Pakkun compiles a sample CV PDF and sends it for your visual sign-off, indexes everything into OpenClaw semantic memory (`openclaw memory index --agent pakkun_robo_apply`), flips `onboarding.complete = true`, and is ready for your first job link!
+
+---
+
+## Day-to-Day Workflow After Onboarding
+
+Once onboarded, applying for a role is simple:
+1. **Send Pakkun a job link** on Telegram (or Webchat).
+2. Pakkun checks `MEMORY.md` to ensure you haven't already applied, verifies locked emails, inspects the advert, detects the job's country, and searches your `profile/`, STAR stories, papers, and projects for matching proof.
+3. **Approval 1:** Pakkun builds a tailored CV + cover letter and sends the PDFs with a requirements table and ATS keyword score. Ask for tweaks or reply `Approved`.
+4. Pakkun logs in (or registers) on the portal, fills the form from `form_answers.json`, uploads the verified PDFs, and records every page with `form_record.py`.
+5. **Approval 2:** Before clicking Submit, Pakkun sends every recorded answer page by page. Nothing is ever submitted until you explicitly reply **`SUBMIT <job id>`**.
+6. Pakkun submits, saves `submission.md`, and updates your searchable `MEMORY.md` application log.
 
 ---
 
