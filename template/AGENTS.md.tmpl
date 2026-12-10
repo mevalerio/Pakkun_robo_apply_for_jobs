@@ -23,6 +23,7 @@ Before working on any job vacancy, check `config.json -> onboarding.complete`. I
 | Form values (name, contact, address, work rights, referees, education, employers) | `form_answers.json` | `python3 form_answers.py search "<form wording>"` |
 | Base CV and cover letter templates | `{{CV_DIR}}/` | Copied per application by `application_docs.py new`; never edit `{{CV_DIR}}/` for one vacancy |
 | Career evidence, metrics, and STAR stories | `profile/` | Read `profile/INDEX.md`, then only the files it points to |
+| Narrative CV & extended career prose (optional) | `documents/source_material/` | Complementary detail indexed by `memory_search`; `{{CV_DIR}}/` and `profile/` are canonical and win where facts differ |
 | Application log (roles already applied for) | `MEMORY.md` | Application log table |
 | Everything for one application | `applications/<job id>_<employer>_<role>/` | See layout below |
 {{OPTIONAL_WHERE_ROWS}}

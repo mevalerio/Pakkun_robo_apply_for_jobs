@@ -5,7 +5,7 @@ Run this procedure whenever `config.json -> onboarding.complete` is `false`. You
 ## Step 1: Collect and extract the existing CV
 
 1. Check `config.json -> onboarding.source_cv_path` and `documents/source_material/`.
-2. If no CV file is present yet, greet {{CANDIDATE_FIRST_NAME}} and ask them to upload their current CV (`.docx`, `.pdf`, `.tex`, or `.md`) plus any optional career notes or LinkedIn summary.
+2. If no CV file is present yet, greet {{CANDIDATE_FIRST_NAME}} and ask them to upload their current CV (`.docx`, `.pdf`, `.tex`, or `.md`). Also ask if they have a **Narrative CV** (an extended prose document describing their roles, projects, context, and results in richer detail than a standard 2-page CV)—if so, save or extract it to `documents/source_material/career_narrative.md` so `memory_search` indexes it as a complementary source.
 3. Run:
    ```bash
    python3 cv_ingest.py "<path-to-cv>" --out documents/source_material/extracted_cv.md
