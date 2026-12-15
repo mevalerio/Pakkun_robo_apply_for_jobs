@@ -391,6 +391,57 @@ class TestInstallerSandbox(unittest.TestCase):
                 ["https://arxiv.org/pdf/2401.12345.pdf"],
             )
 
+    def test_provider_extraction_and_ensure_model_auth(self):
+        sys.path.insert(0, str(REPO_ROOT / "installer"))
+        import install as installer_mod
+
+        self.assertEqual(installer_mod.provider_from_model("openai/gpt-5.6-sol"), "openai")
+        self.assertEqual(
+            installer_mod.configured_providers(
+                {"primary": "openai/gpt-5.6-sol", "fallbacks": ["google/gemini-2.5-flash"]},
+                {"provider": "gemini"},
+            ),
+            ["openai", "google"],
+        )
+        # Embeddings provider already configured with an explicit api_key does not re-prompt
+        self.assertEqual(
+            installer_mod.configured_providers(
+                {"primary": "openai/gpt-5.6-sol"},
+                {"provider": "gemini", "api_key": "test-key"},
+            ),
+            ["openai"],
+        )
+
+        calls = []
+        envs = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append(cmd)
+            envs.append(kwargs.get("env"))
+            return mock.Mock(returncode=0)
+
+        with mock.patch.object(installer_mod, "prompt_choice", side_effect=["oauth_openai", "api_key"]), \
+             mock.patch.object(installer_mod.subprocess, "run", side_effect=fake_run):
+            installer_mod.ensure_model_auth(
+                "/usr/local/bin/openclaw",
+                "pakkun_robo_apply",
+                {"primary": "openai/gpt-5.6-sol", "fallbacks": ["google/gemini-2.5-flash"]},
+                {},
+                "wsl2",
+                openclaw_home="/tmp/custom_openclaw",
+            )
+
+        self.assertEqual(
+            calls[0],
+            ["/usr/local/bin/openclaw", "models", "auth", "login", "--provider", "openai", "--agent", "pakkun_robo_apply"],
+        )
+        self.assertEqual(calls[1], ["/usr/local/bin/openclaw", "configure", "--section", "model"])
+        self.assertEqual(
+            calls[2],
+            ["/usr/local/bin/openclaw", "models", "status", "--agent", "pakkun_robo_apply", "--check"],
+        )
+        for sub_env in envs:
+            self.assertEqual(sub_env["OPENCLAW_HOME"], "/tmp/custom_openclaw")
 
 if __name__ == "__main__":
     unittest.main()
